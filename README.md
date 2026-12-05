@@ -1,6 +1,6 @@
 # Pinball Tycoon: No Confederate Flag
 
-An IPS patch for Pinball Tycoon on the Game Boy Advance. On the Black Gold table, the seven bumpers at the top carry the Confederate flag. The patch repaints them as plain red studded bumpers and leaves the rest of the game alone.
+An IPS patch for Pinball Tycoon on the Game Boy Advance. On the Black Gold table, the seven bumpers at the top display the Confederate flag. The patch repaints them as plain red studded bumpers and leaves the rest of the game alone.
 
 | Before | After |
 | --- | --- |
@@ -34,10 +34,6 @@ python3 make_patch.py STATE.ss "Pinball Tycoon (USA).gba" out.ips export.png bum
 ```
 
 It also writes the patched ROM next to `out.ips`, and the repainted top of the table to `export.png`.
-
-## Credits
-
-- **cmyksoda**, the bumper art
 
 ## License
 
