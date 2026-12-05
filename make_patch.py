@@ -107,10 +107,16 @@ if hand_painted:
 
 # The table's tiles are compressed with the game's own codec, so rather than
 # recompress them, a hook swaps in the repainted tiles after decompression.
-HOOK_SITE = 0x0EE24  # ldr r0,[sp,#8]; cmp r0,#1 -- just before the DMA to VRAM
-HOOK = 0x300000      # free 0xFF space
+# The decompress-then-DMA routine; USA has it at 0x0EE00, Europe at 0x0EA30.
+ROUTINE = bytes.fromhex(
+    '29601d4a11680b1a11681878087001330131'
+    '1160601e0004040c002cf4d138680028c2d1')
+HOOK = 0x300000  # free 0xFF space in both releases
+if rom.count(ROUTINE) != 1:
+    sys.exit('decompress routine not found; unsupported ROM?')
+HOOK_SITE = rom.find(ROUTINE) + len(ROUTINE)  # ldr r0,[sp,#8]; cmp r0,#1, just before the DMA to VRAM
 if rom[HOOK_SITE:HOOK_SITE + 4] != bytes.fromhex('02980128'):
-    sys.exit('unexpected code at the hook site; wrong ROM?')
+    sys.exit('unexpected code at the hook site; unsupported ROM?')
 
 table = b''
 for t in sorted(changed_tiles):

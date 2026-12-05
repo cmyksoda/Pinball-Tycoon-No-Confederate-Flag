@@ -8,18 +8,15 @@ An IPS patch for Pinball Tycoon on the Game Boy Advance. On the Black Gold table
 
 ## Using the patch
 
-1. Download `Pinball Tycoon (USA) (No Confederate Flag).ips` from the [latest release](../../releases/latest).
-2. Apply it to your own dump of the USA ROM with any IPS patcher, such as [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/) or Flips. Many emulators, mGBA among them, can also load an IPS that sits next to the ROM with the same name.
+1. Download the IPS for your region from the [latest release](../../releases/latest).
+2. Apply it to your own dump of the ROM with any IPS patcher, such as [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/) or Flips. Many emulators, mGBA among them, can also load an IPS that sits next to the ROM with the same name.
 
-The patch only fits this ROM:
+Each patch only fits its own ROM:
 
-| | |
-| --- | --- |
-| Game code | A2TE |
-| CRC32 | `1c4d3fdf` |
-| SHA-1 | `fac76a646d112a775f9877b53f1386716d968a79` |
-
-The European release has its code in different places and isn't supported yet.
+| Patch | Game code | CRC32 | SHA-1 |
+| --- | --- | --- | --- |
+| `Pinball Tycoon (USA) (No Confederate Flag).ips` | A2TE | `1c4d3fdf` | `fac76a646d112a775f9877b53f1386716d968a79` |
+| `Pinball Tycoon (Europe) (No Confederate Flag).ips` | A2TP | `5d52be1e` | `7fe9334b8fa8930393e70732be8187d00bb95236` |
 
 ## How it works
 
@@ -27,7 +24,7 @@ The table is a tiled background, and the flags are painted into its tiles. The g
 
 ## Building the patch
 
-`make_patch.py` builds the IPS from three inputs: the USA ROM, an uncompressed mGBA save state taken with the top of Black Gold on screen, and `bumpers-painted.png`, the hand-painted art for the top of the table. It needs Python 3 and Pillow.
+`make_patch.py` builds the IPS from three inputs: the USA or European ROM, an uncompressed mGBA save state taken with the top of Black Gold on screen, and `bumpers-painted.png`, the hand-painted art for the top of the table. It needs Python 3 and Pillow.
 
 ```sh
 python3 make_patch.py STATE.ss "Pinball Tycoon (USA).gba" out.ips export.png bumpers-painted.png
