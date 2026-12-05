@@ -1,0 +1,6 @@
+project-notes/
+project-data/
+*.gba
+*.ss
+*.ips
+__pycache__/
